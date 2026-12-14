@@ -1,0 +1,92 @@
+{
+  "id": "apick-registry-doc-verifier",
+  "bin": "registry-doc-verifier",
+  "title": "등기 발급확인번호 진위 확인",
+  "description": "제출받은 등기사항증명서의 발급확인번호로 실제 발급 문서인지 일괄 확인합니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "발급확인번호",
+    "alias": [
+      "issue_no"
+    ],
+    "normalize": "trim"
+  },
+  "options": [
+    {
+      "name": "kind",
+      "help": "문서 종류(realestate·corporate)",
+      "choices": [
+        "realestate",
+        "corporate"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/registry_doc_verify",
+      "params": {
+        "issue_no": "{input}",
+        "kind": "{opt.kind}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "확인",
+      "path": [
+        "verified"
+      ],
+      "fmt": "yn"
+    },
+    {
+      "name": "상태",
+      "path": [
+        "status"
+      ]
+    },
+    {
+      "name": "문서",
+      "path": [
+        "document"
+      ]
+    },
+    {
+      "name": "발급일",
+      "path": [
+        "issued_date"
+      ],
+      "fmt": "date"
+    },
+    {
+      "name": "관할",
+      "path": [
+        "registry_office"
+      ]
+    }
+  ],
+  "flags": [
+    {
+      "label": "진위 확인 실패",
+      "when": [
+        {
+          "col": "확인",
+          "op": "eq",
+          "value": "N"
+        },
+        {
+          "col": "처리상태",
+          "op": "eq",
+          "value": "완료"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "flagged",
+      "title": "확인 실패"
+    }
+  ]
+}

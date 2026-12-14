@@ -1,0 +1,42 @@
+{
+  "sampleKind": "csv",
+  "sampleFile": "sample.csv",
+  "column": "발급확인번호",
+  "sampleCsv": "발급확인번호,메모\r\n1234-5678-9012-3456,행1\r\n",
+  "sampleValues": [
+    "1234-5678-9012-3456"
+  ],
+  "sampleOptions": {},
+  "mock": {
+    "/rest/registry_doc_verify": {
+      "verified": true,
+      "status": "confirmed",
+      "document": "등기사항전부증명서(현재 유효사항)",
+      "issued_date": "2024-10-02",
+      "registry_office": "서울중앙 관할",
+      "cost": 60
+    }
+  },
+  "expect": {
+    "확인": "Y",
+    "발급일": "2024-10-02"
+  },
+  "expectedRows": [
+    {
+      "입력값": "1234-5678-9012-3456",
+      "확인": "Y",
+      "상태": "confirmed",
+      "문서": "등기사항전부증명서(현재 유효사항)",
+      "발급일": "2024-10-02",
+      "관할": "서울중앙 관할",
+      "처리상태": "완료",
+      "플래그": ""
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/registry_doc_verify"
+  ],
+  "expectedFirstParams": {
+    "issue_no": "1234-5678-9012-3456"
+  }
+}
